@@ -1,1492 +1,1953 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Serviços — Pegaso Racing</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,900;1,700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root {
-  --orange: #FF6B00;
-  --orange-dim: #cc5500;
-  --black: #0a0a0a;
-  --surface: #111111;
-  --surface-2: #1a1a1a;
-  --border: #222222;
-  --border-2: #333333;
-  --white: #ffffff;
-  --gray-100: #e5e5e5;
-  --gray-400: #888888;
-  --gray-600: #444444;
-  --font-display: 'Barlow Condensed', sans-serif;
-  --font-body: 'Barlow', sans-serif;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Serviços — Pegaso Racing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,900;1,700&family=Barlow:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --brand: #48A111;
+      --brand-dim: #3a810e;
+      --black: #0a0a0a;
+      --surface: #111111;
+      --surface-2: #1a1a1a;
+      --border: #222222;
+      --border-2: #333333;
+      --white: #ffffff;
+      --gray-100: #e5e5e5;
+      --gray-400: #888888;
+      --gray-600: #444444;
+      --font-display: 'Barlow Condensed', sans-serif;
+      --font-body: 'Barlow', sans-serif;
 
-  /* ── HERO SERVIÇOS — troque pela sua imagem ── */
-  --hero-bg-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1800&q=80');
-  --hero-bg-blur: 3px;
-  --hero-bg-opacity: 0.3;
-  --hero-bg-overlay: rgba(10,10,10,0.68);
-}
+      /* ── HERO SERVIÇOS — troque pela sua imagem ── */
+      --hero-bg-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1800&q=80');
+      --hero-bg-blur: 3px;
+      --hero-bg-opacity: 0.3;
+      --hero-bg-overlay: rgba(10, 10, 10, 0.68);
+    }
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--black);
-  color: var(--white);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.7;
-  overflow-x: hidden;
-}
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-/* ── NAV ── */
-nav {
-  position: fixed;
-  top: 16px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 100;
-  width: calc(100% - 48px);
-  max-width: 1100px;
-  height: 68px;
-  border-radius: 16px;
-  background: rgba(10,10,10,0.55);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255,255,255,0.08);
-  display: flex;
-  align-items: center;
-  transition: background 0.3s, box-shadow 0.3s;
-}
-nav.scrolled {
-  background: rgba(10,10,10,0.88);
-  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
-}
-.nav-inner {
-  width: 100%;
-  padding: 0 28px;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 16px;
-}
-.nav-left, .nav-right {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  list-style: none;
-}
-.nav-right { justify-content: flex-end; }
-.nav-left a, .nav-right a {
-  font-family: var(--font-body);
-  font-size: 14px;
-  color: rgba(255,255,255,0.55);
-  text-decoration: none;
-  transition: color 0.2s;
-  font-weight: 500;
-  white-space: nowrap;
-}
-.nav-left a:hover, .nav-right a:hover { color: var(--white); }
-.nav-left a.active, .nav-right a.active { color: var(--orange); }
-.nav-logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-}
-.nav-logo-img {
-  height: 38px;
-  width: auto;
-  object-fit: contain;
-  display: block;
-}
-.nav-cta {
-  background: var(--orange);
-  color: var(--white) !important;
-  padding: 9px 20px;
-  border-radius: 6px;
-  font-weight: 500 !important;
-  font-size: 13px !important;
-  transition: background 0.2s !important;
-  white-space: nowrap;
-}
-.nav-cta:hover { background: var(--orange-dim) !important; }
-.hamburger {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  cursor: pointer;
-  background: none;
-  border: none;
-  padding: 4px;
-}
-.hamburger span {
-  display: block;
-  width: 24px;
-  height: 2px;
-  background: var(--white);
-  border-radius: 2px;
-  transition: all 0.3s;
-}
-.mobile-menu {
-  display: none;
-  position: fixed;
-  top: 100px;
-  left: 24px;
-  right: 24px;
-  background: rgba(17,17,17,0.96);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 14px;
-  padding: 24px;
-  z-index: 99;
-  flex-direction: column;
-  gap: 20px;
-}
-.mobile-menu.open { display: flex; }
-.mobile-menu a {
-  color: rgba(255,255,255,0.6);
-  font-size: 16px;
-  text-decoration: none;
-  font-weight: 500;
-  transition: color 0.2s;
-}
-.mobile-menu a:hover { color: var(--white); }
-.mobile-menu .nav-cta {
-  text-align: center;
-  padding: 12px 22px;
-  border-radius: 8px;
-  font-size: 15px !important;
-}
+    html {
+      scroll-behavior: smooth;
+    }
 
-/* ── UTILS ── */
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 40px;
-}
-.overline {
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--orange);
-  display: block;
-  margin-bottom: 16px;
-}
-.btn-primary {
-  background: var(--orange);
-  color: var(--white);
-  padding: 16px 36px;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: 500;
-  text-decoration: none;
-  transition: background 0.2s;
-  display: inline-block;
-}
-.btn-primary:hover { background: var(--orange-dim); }
-.btn-ghost {
-  background: transparent;
-  color: var(--white);
-  padding: 16px 36px;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: 500;
-  text-decoration: none;
-  border: 1px solid var(--border-2);
-  transition: border-color 0.2s;
-  display: inline-block;
-}
-.btn-ghost:hover { border-color: var(--white); }
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
 
-/* ── HERO ── */
-#hero-srv {
-  min-height: 60vh;
-  display: flex;
-  align-items: flex-end;
-  position: relative;
-  overflow: hidden;
-  padding: 0 0 80px;
-}
-.hero-bg-img {
-  position: absolute;
-  inset: -20px;
-  background-image: var(--hero-bg-image);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  filter: blur(var(--hero-bg-blur));
-  opacity: var(--hero-bg-opacity);
-  pointer-events: none;
-  z-index: 0;
-}
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: var(--hero-bg-overlay);
-  pointer-events: none;
-  z-index: 1;
-}
-.hero-grad {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(10,10,10,0.9) 30%, transparent 70%);
-  pointer-events: none;
-  z-index: 2;
-}
-.hero-fade-top {
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 160px;
-  background: linear-gradient(to bottom, var(--black), transparent);
-  pointer-events: none;
-  z-index: 2;
-}
-.hero-fade-bottom {
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 140px;
-  background: linear-gradient(to bottom, transparent, var(--black));
-  pointer-events: none;
-  z-index: 2;
-}
-.hero-content {
-  position: relative;
-  z-index: 3;
-  padding-top: 160px;
-}
-.breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-.breadcrumb a {
-  font-size: 13px;
-  color: var(--gray-600);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-.breadcrumb a:hover { color: var(--gray-400); }
-.breadcrumb span { font-size: 13px; color: var(--border-2); }
-.breadcrumb strong { font-size: 13px; color: var(--orange); font-weight: 500; }
-.hero-h1 {
-  font-family: var(--font-display);
-  font-size: clamp(56px, 9vw, 104px);
-  font-weight: 900;
-  line-height: 0.9;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  color: var(--white);
-  margin-bottom: 24px;
-}
-.hero-h1 .accent { color: var(--orange); }
-.hero-h1 .stroke {
-  -webkit-text-stroke: 2px var(--white);
-  color: transparent;
-}
-.hero-sub {
-  font-size: 18px;
-  color: var(--gray-400);
-  max-width: 520px;
-  line-height: 1.6;
-}
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      width: calc(100% - 48px);
+      max-width: 1100px;
+      height: 68px;
+      border-radius: 16px;
+      background: rgba(10, 10, 10, 0.55);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
 
-/* ── FILTRO ── */
-#filtro {
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 96px;
-  z-index: 50;
-}
-.filtro-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 40px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 60px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.filtro-inner::-webkit-scrollbar { display: none; }
-.filtro-btn {
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--gray-400);
-  background: transparent;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 6px 18px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.2s;
-  flex-shrink: 0;
-}
-.filtro-btn:hover { border-color: var(--border-2); color: var(--white); }
-.filtro-btn.active {
-  background: var(--orange);
-  border-color: var(--orange);
-  color: var(--white);
-}
+    nav.scrolled {
+      background: rgba(10, 10, 10, 0.88);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    }
 
-/* ── DINAMÔMETRO DESTAQUE ── */
-#dino {
-  padding: 100px 0;
-  background: var(--black);
-}
-.dino-wrap {
-  background: var(--surface);
-  border: 1px solid var(--orange);
-  border-radius: 16px;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: 1fr 420px;
-}
-.dino-body {
-  padding: 60px;
-}
-.dino-badge {
-  display: inline-block;
-  background: var(--orange);
-  color: var(--white);
-  font-size: 11px;
-  font-weight: 500;
-  padding: 4px 14px;
-  border-radius: 4px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 24px;
-}
-.dino-h {
-  font-family: var(--font-display);
-  font-size: clamp(40px, 5vw, 64px);
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-  line-height: 0.95;
-  margin-bottom: 24px;
-}
-.dino-desc {
-  font-size: 16px;
-  color: var(--gray-400);
-  line-height: 1.8;
-  max-width: 480px;
-  margin-bottom: 16px;
-}
-.dino-checks {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 36px;
-}
-.dino-check {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 15px;
-  color: var(--gray-100);
-}
-.dino-check-icon {
-  width: 20px;
-  height: 20px;
-  background: rgba(255,107,0,0.15);
-  border: 1px solid rgba(255,107,0,0.3);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.dino-check-icon svg {
-  width: 10px;
-  height: 10px;
-  stroke: var(--orange);
-  fill: none;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.dino-visual-panel {
-  background: var(--surface-2);
-  border-left: 1px solid var(--border);
-  padding: 48px 40px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 32px;
-}
-.dino-chart-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.dino-chart-label {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--gray-600);
-}
-.bars-wrap {
-  display: flex;
-  align-items: flex-end;
-  gap: 6px;
-  height: 120px;
-}
-.bar-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  flex: 1;
-}
-.bar {
-  width: 100%;
-  border-radius: 3px 3px 0 0;
-  background: var(--orange);
-  transition: height 0.3s;
-}
-.bar.before { background: var(--border-2); }
-.bar-lbl {
-  font-size: 9px;
-  color: var(--gray-600);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  text-align: center;
-}
-.dino-metrics {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-.dino-metric {
-  background: var(--black);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 16px;
-}
-.dino-metric-num {
-  font-family: var(--font-display);
-  font-size: 32px;
-  font-weight: 700;
-  color: var(--orange);
-  line-height: 1;
-  display: block;
-}
-.dino-metric-lbl {
-  font-size: 11px;
-  color: var(--gray-600);
-  margin-top: 4px;
-  display: block;
-  line-height: 1.4;
-}
-.dino-metric-delta {
-  font-size: 12px;
-  color: #4ade80;
-  font-weight: 500;
-  margin-top: 4px;
-  display: block;
-}
+    .nav-inner {
+      width: 100%;
+      padding: 0 28px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+    }
 
-/* ── SERVIÇOS GRID ── */
-#servicos {
-  background: var(--surface);
-  padding: 100px 0;
-  border-top: 1px solid var(--border);
-}
-.sec-header { margin-bottom: 56px; }
-.sec-h {
-  font-family: var(--font-display);
-  font-size: clamp(36px, 5vw, 56px);
-  font-weight: 700;
-  text-transform: uppercase;
-  line-height: 1.0;
-  letter-spacing: -0.01em;
-}
-.sec-sub {
-  font-size: 16px;
-  color: var(--gray-400);
-  margin-top: 12px;
-  max-width: 520px;
-  line-height: 1.6;
-}
-.srv-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
-}
-.srv-item {
-  background: var(--surface);
-  padding: 48px;
-  transition: background 0.25s;
-  position: relative;
-  cursor: default;
-}
-.srv-item:hover { background: var(--surface-2); }
-.srv-item::after {
-  content: '';
-  position: absolute;
-  top: 0; left: 0;
-  width: 3px;
-  height: 0;
-  background: var(--orange);
-  transition: height 0.3s;
-}
-.srv-item:hover::after { height: 100%; }
-.srv-icon {
-  width: 52px;
-  height: 52px;
-  background: var(--black);
-  border-radius: 12px;
-  border: 1px solid var(--border-2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 28px;
-}
-.srv-icon svg {
-  width: 24px;
-  height: 24px;
-  stroke: var(--orange);
-  fill: none;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.srv-num {
-  font-family: var(--font-display);
-  font-size: 72px;
-  font-weight: 900;
-  color: rgba(255,255,255,0.04);
-  line-height: 1;
-  position: absolute;
-  top: 24px;
-  right: 32px;
-}
-.srv-title {
-  font-family: var(--font-display);
-  font-size: 28px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  margin-bottom: 12px;
-  line-height: 1.0;
-}
-.srv-desc {
-  font-size: 15px;
-  color: var(--gray-400);
-  line-height: 1.7;
-  margin-bottom: 24px;
-}
-.srv-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.srv-tag {
-  font-size: 12px;
-  color: var(--gray-600);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 4px 10px;
-  transition: border-color 0.2s, color 0.2s;
-}
-.srv-item:hover .srv-tag {
-  border-color: rgba(255,107,0,0.3);
-  color: var(--gray-400);
-}
+    .nav-left,
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
 
-/* ── PROCESSO ── */
-#processo {
-  background: var(--black);
-  padding: 100px 0;
-  border-top: 1px solid var(--border);
-}
-.processo-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: start;
-}
-.processo-left { display: flex; flex-direction: column; }
-.processo-h {
-  font-family: var(--font-display);
-  font-size: clamp(36px, 4vw, 52px);
-  font-weight: 700;
-  text-transform: uppercase;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-  margin-bottom: 20px;
-}
-.processo-sub {
-  font-size: 16px;
-  color: var(--gray-400);
-  line-height: 1.7;
-  margin-bottom: 36px;
-}
-.steps {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-.step {
-  display: flex;
-  gap: 20px;
-  position: relative;
-}
-.step-left {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  flex-shrink: 0;
-}
-.step-num {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--orange);
-  color: var(--white);
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  position: relative;
-  z-index: 1;
-}
-.step-num.dim {
-  background: var(--surface-2);
-  border: 1px solid var(--border-2);
-  color: var(--gray-600);
-}
-.step-line {
-  width: 1px;
-  flex: 1;
-  background: var(--border);
-  margin: 4px 0;
-  min-height: 32px;
-}
-.step-body {
-  padding: 4px 0 36px;
-}
-.step:last-child .step-body { padding-bottom: 0; }
-.step-title {
-  font-size: 17px;
-  font-weight: 500;
-  margin-bottom: 6px;
-  color: var(--white);
-}
-.step-title.dim { color: var(--gray-400); }
-.step-desc {
-  font-size: 14px;
-  color: var(--gray-600);
-  line-height: 1.6;
-}
+    .nav-right {
+      justify-content: flex-end;
+    }
 
-.processo-right {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-.diferencial-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 28px;
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-  transition: border-color 0.3s;
-}
-.diferencial-card:hover { border-color: var(--orange); }
-.dif-icon {
-  width: 44px;
-  height: 44px;
-  background: rgba(255,107,0,0.08);
-  border: 1px solid rgba(255,107,0,0.2);
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.dif-icon svg {
-  width: 20px;
-  height: 20px;
-  stroke: var(--orange);
-  fill: none;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.dif-title {
-  font-size: 16px;
-  font-weight: 500;
-  margin-bottom: 4px;
-}
-.dif-desc {
-  font-size: 14px;
-  color: var(--gray-400);
-  line-height: 1.6;
-}
+    .nav-left a,
+    .nav-right a {
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.55);
+      text-decoration: none;
+      transition: color 0.2s;
+      font-weight: 500;
+      white-space: nowrap;
+    }
 
-/* ── NÚMEROS ── */
-#numeros {
-  background: var(--surface);
-  padding: 80px 0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-.numeros-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0;
-}
-.numero-item {
-  padding: 40px;
-  border-right: 1px solid var(--border);
-  text-align: center;
-  transition: background 0.2s;
-}
-.numero-item:last-child { border-right: none; }
-.numero-item:hover { background: var(--surface-2); }
-.numero-val {
-  font-family: var(--font-display);
-  font-size: 56px;
-  font-weight: 900;
-  color: var(--orange);
-  line-height: 1;
-  display: block;
-}
-.numero-lbl {
-  font-size: 13px;
-  color: var(--gray-600);
-  margin-top: 8px;
-  display: block;
-  line-height: 1.4;
-}
+    .nav-left a:hover,
+    .nav-right a:hover {
+      color: var(--white);
+    }
 
-/* ── GALERIA ── */
-#galeria {
-  background: var(--black);
-  padding: 100px 0;
-  border-top: 1px solid var(--border);
-}
-.galeria-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: auto auto;
-  gap: 12px;
-  margin-top: 48px;
-}
-.gal-item {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  aspect-ratio: 4/3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  position: relative;
-  transition: border-color 0.3s;
-}
-.gal-item:hover { border-color: var(--border-2); }
-.gal-item.tall { grid-row: span 2; aspect-ratio: unset; }
-.gal-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  color: var(--border-2);
-}
-.gal-placeholder svg {
-  width: 28px;
-  height: 28px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.gal-placeholder span {
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.gal-label {
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  background: linear-gradient(transparent, rgba(0,0,0,0.7));
-  padding: 20px 16px 14px;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--gray-400);
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.gal-item:hover .gal-label { opacity: 1; }
+    .nav-left a.active,
+    .nav-right a.active {
+      color: var(--brand);
+    }
 
-/* ── CTA FINAL ── */
-#cta {
-  background: var(--black);
-  padding: 120px 0;
-  border-top: 1px solid var(--border);
-  text-align: center;
-}
-.cta-h {
-  font-family: var(--font-display);
-  font-size: clamp(40px, 6vw, 76px);
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-  line-height: 0.95;
-  margin-bottom: 20px;
-}
-.cta-h .accent { color: var(--orange); }
-.cta-h .stroke {
-  -webkit-text-stroke: 2px var(--white);
-  color: transparent;
-}
-.cta-sub {
-  font-size: 18px;
-  color: var(--gray-400);
-  margin-bottom: 44px;
-  line-height: 1.6;
-}
-.cta-btns {
-  display: flex;
-  gap: 16px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-.cta-address {
-  margin-top: 40px;
-  font-size: 14px;
-  color: var(--gray-600);
-}
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
 
-/* ── RODAPÉ ── */
-footer {
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  padding: 48px 0 32px;
-}
-.footer-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  padding-bottom: 32px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 28px;
-}
-.footer-brand {
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--orange);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-decoration: none;
-  display: block;
-  margin-bottom: 8px;
-}
-.footer-tagline { font-size: 13px; color: var(--gray-600); }
-.footer-links {
-  display: flex;
-  gap: 32px;
-  list-style: none;
-}
-.footer-links a {
-  font-size: 14px;
-  color: var(--gray-400);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-.footer-links a:hover { color: var(--white); }
-.footer-bottom {
-  font-size: 13px;
-  color: var(--gray-600);
-  text-align: center;
-}
+    .nav-logo-img {
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
 
-/* ── ANIMAÇÕES ── */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.anim { opacity: 0; animation: fadeUp 0.7s ease forwards; }
-.anim-d1 { animation-delay: 0.1s; }
-.anim-d2 { animation-delay: 0.25s; }
-.anim-d3 { animation-delay: 0.4s; }
+    .nav-cta {
+      background: var(--brand);
+      color: var(--white) !important;
+      padding: 9px 20px;
+      border-radius: 6px;
+      font-weight: 500 !important;
+      font-size: 13px !important;
+      transition: background 0.2s !important;
+      white-space: nowrap;
+    }
 
-/* Scroll-reveal */
-[data-reveal] {
-  opacity: 0;
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-[data-reveal="up"]    { transform: translateY(40px); }
-[data-reveal="left"]  { transform: translateX(-40px); }
-[data-reveal="right"] { transform: translateX(40px); }
-[data-reveal="fade"]  { transform: none; }
-[data-reveal].is-visible { opacity: 1; transform: none; }
-[data-reveal-delay="100"] { transition-delay: 0.1s; }
-[data-reveal-delay="200"] { transition-delay: 0.2s; }
-[data-reveal-delay="300"] { transition-delay: 0.3s; }
-[data-reveal-delay="400"] { transition-delay: 0.4s; }
-[data-reveal-delay="500"] { transition-delay: 0.5s; }
+    .nav-cta:hover {
+      background: var(--brand-dim) !important;
+    }
 
-/* ── RESPONSIVIDADE ── */
-@media (max-width: 1024px) {
-  .dino-wrap { grid-template-columns: 1fr; }
-  .dino-visual-panel { border-left: none; border-top: 1px solid var(--border); }
-  .bars-wrap { height: 80px; }
-  .processo-grid { grid-template-columns: 1fr; gap: 48px; }
-  .numeros-grid { grid-template-columns: repeat(2, 1fr); }
-  .numero-item:nth-child(2) { border-right: none; }
-  .numero-item:nth-child(3) { border-top: 1px solid var(--border); }
-  .numero-item:nth-child(4) { border-top: 1px solid var(--border); border-right: none; }
-}
-@media (max-width: 768px) {
-  .container { padding: 0 20px; }
-  nav { top: 12px; width: calc(100% - 24px); height: 60px; border-radius: 12px; }
-  .nav-inner { padding: 0 16px; }
-  .nav-left { display: none; }
-  .nav-right li:not(:last-child) { display: none; }
-  .hamburger { display: flex; }
-  .mobile-menu { top: 84px; }
-  .filtro-inner { padding: 0 20px; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
 
-  #hero-srv { min-height: 55vh; padding-bottom: 60px; }
-  .hero-content { padding-top: 130px; }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
 
-  .dino-body { padding: 36px 24px; }
-  .srv-grid { grid-template-columns: 1fr; }
-  .galeria-grid { grid-template-columns: 1fr 1fr; }
-  .gal-item.tall { grid-row: span 1; aspect-ratio: 4/3; }
-  .numeros-grid { grid-template-columns: repeat(2, 1fr); }
-  .cta-btns { flex-direction: column; align-items: center; }
-  .btn-primary, .btn-ghost { width: 100%; text-align: center; max-width: 320px; }
-  .footer-top { flex-direction: column; gap: 24px; }
-  .footer-links { flex-wrap: wrap; gap: 16px; }
-  #dino, #servicos, #processo, #galeria, #cta { padding: 64px 0; }
-}
-</style>
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 100px;
+      left: 24px;
+      right: 24px;
+      background: rgba(17, 17, 17, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 24px;
+      z-index: 99;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 16px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .mobile-menu a:hover {
+      color: var(--white);
+    }
+
+    .mobile-menu .nav-cta {
+      text-align: center;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 15px !important;
+    }
+
+    /* ── UTILS ── */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .overline {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brand);
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--white);
+      padding: 16px 36px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-dim);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      padding: 16px 36px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border-2);
+      transition: border-color 0.2s;
+      display: inline-block;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--white);
+    }
+
+    /* ── HERO ── */
+    #hero-srv {
+      min-height: 60vh;
+      display: flex;
+      align-items: flex-end;
+      position: relative;
+      overflow: hidden;
+      padding: 0 0 80px;
+    }
+
+    .hero-bg-img {
+      position: absolute;
+      inset: -20px;
+      background-image: var(--hero-bg-image);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: blur(var(--hero-bg-blur));
+      opacity: var(--hero-bg-opacity);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--hero-bg-overlay);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(10, 10, 10, 0.9) 30%, transparent 70%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-fade-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 160px;
+      background: linear-gradient(to bottom, var(--black), transparent);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-fade-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 140px;
+      background: linear-gradient(to bottom, transparent, var(--black));
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      padding-top: 160px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .breadcrumb a {
+      font-size: 13px;
+      color: var(--gray-600);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--gray-400);
+    }
+
+    .breadcrumb span {
+      font-size: 13px;
+      color: var(--border-2);
+    }
+
+    .breadcrumb strong {
+      font-size: 13px;
+      color: var(--brand);
+      font-weight: 500;
+    }
+
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(56px, 9vw, 104px);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+
+    .hero-h1 .accent {
+      color: var(--brand);
+    }
+
+    .hero-h1 .stroke {
+      -webkit-text-stroke: 2px var(--white);
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--gray-400);
+      max-width: 520px;
+      line-height: 1.6;
+    }
+
+    /* ── FILTRO ── */
+    #filtro {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 96px;
+      z-index: 50;
+    }
+
+    .filtro-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 60px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .filtro-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filtro-btn {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray-400);
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 6px 18px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .filtro-btn:hover {
+      border-color: var(--border-2);
+      color: var(--white);
+    }
+
+    .filtro-btn.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--white);
+    }
+
+    /* ── DINAMÔMETRO DESTAQUE ── */
+    #dino {
+      padding: 100px 0;
+      background: var(--black);
+    }
+
+    .dino-wrap {
+      background: var(--surface);
+      border: 1px solid var(--brand);
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+    }
+
+    .dino-body {
+      padding: 60px;
+    }
+
+    .dino-badge {
+      display: inline-block;
+      background: var(--brand);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 14px;
+      border-radius: 4px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .dino-h {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 5vw, 64px);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 0.95;
+      margin-bottom: 24px;
+    }
+
+    .dino-desc {
+      font-size: 16px;
+      color: var(--gray-400);
+      line-height: 1.8;
+      max-width: 480px;
+      margin-bottom: 16px;
+    }
+
+    .dino-checks {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .dino-check {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--gray-100);
+    }
+
+    .dino-check-icon {
+      width: 20px;
+      height: 20px;
+      background: rgba(255, 107, 0, 0.15);
+      border: 1px solid rgba(255, 107, 0, 0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dino-check-icon svg {
+      width: 10px;
+      height: 10px;
+      stroke: var(--brand);
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .dino-visual-panel {
+      background: var(--surface-2);
+      border-left: 1px solid var(--border);
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .dino-chart-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dino-chart-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-600);
+    }
+
+    .bars-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 120px;
+    }
+
+    .bar-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .bar {
+      width: 100%;
+      border-radius: 3px 3px 0 0;
+      background: var(--brand);
+      transition: height 0.3s;
+    }
+
+    .bar.before {
+      background: var(--border-2);
+    }
+
+    .bar-lbl {
+      font-size: 9px;
+      color: var(--gray-600);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: center;
+    }
+
+    .dino-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .dino-metric {
+      background: var(--black);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .dino-metric-num {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--brand);
+      line-height: 1;
+      display: block;
+    }
+
+    .dino-metric-lbl {
+      font-size: 11px;
+      color: var(--gray-600);
+      margin-top: 4px;
+      display: block;
+      line-height: 1.4;
+    }
+
+    .dino-metric-delta {
+      font-size: 12px;
+      color: #4ade80;
+      font-weight: 500;
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* ── SERVIÇOS GRID ── */
+    #servicos {
+      background: var(--surface);
+      padding: 100px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .sec-header {
+      margin-bottom: 56px;
+    }
+
+    .sec-h {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.0;
+      letter-spacing: -0.01em;
+    }
+
+    .sec-sub {
+      font-size: 16px;
+      color: var(--gray-400);
+      margin-top: 12px;
+      max-width: 520px;
+      line-height: 1.6;
+    }
+
+    .srv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .srv-item {
+      background: var(--surface);
+      padding: 48px;
+      transition: background 0.25s;
+      position: relative;
+      cursor: default;
+    }
+
+    .srv-item:hover {
+      background: var(--surface-2);
+    }
+
+    .srv-item::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--brand);
+      transition: height 0.3s;
+    }
+
+    .srv-item:hover::after {
+      height: 100%;
+    }
+
+    .srv-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--black);
+      border-radius: 12px;
+      border: 1px solid var(--border-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .srv-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--brand);
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .srv-num {
+      font-family: var(--font-display);
+      font-size: 72px;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.04);
+      line-height: 1;
+      position: absolute;
+      top: 24px;
+      right: 32px;
+    }
+
+    .srv-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      margin-bottom: 12px;
+      line-height: 1.0;
+    }
+
+    .srv-desc {
+      font-size: 15px;
+      color: var(--gray-400);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .srv-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .srv-tag {
+      font-size: 12px;
+      color: var(--gray-600);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 4px 10px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .srv-item:hover .srv-tag {
+      border-color: rgba(255, 107, 0, 0.3);
+      color: var(--gray-400);
+    }
+
+    /* ── PROCESSO ── */
+    #processo {
+      background: var(--black);
+      padding: 100px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .processo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .processo-left {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .processo-h {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4vw, 52px);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+    }
+
+    .processo-sub {
+      font-size: 16px;
+      color: var(--gray-400);
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .step {
+      display: flex;
+      gap: 20px;
+      position: relative;
+    }
+
+    .step-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--brand);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-num.dim {
+      background: var(--surface-2);
+      border: 1px solid var(--border-2);
+      color: var(--gray-600);
+    }
+
+    .step-line {
+      width: 1px;
+      flex: 1;
+      background: var(--border);
+      margin: 4px 0;
+      min-height: 32px;
+    }
+
+    .step-body {
+      padding: 4px 0 36px;
+    }
+
+    .step:last-child .step-body {
+      padding-bottom: 0;
+    }
+
+    .step-title {
+      font-size: 17px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--white);
+    }
+
+    .step-title.dim {
+      color: var(--gray-400);
+    }
+
+    .step-desc {
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.6;
+    }
+
+    .processo-right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .diferencial-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      transition: border-color 0.3s;
+    }
+
+    .diferencial-card:hover {
+      border-color: var(--brand);
+    }
+
+    .dif-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 107, 0, 0.08);
+      border: 1px solid rgba(255, 107, 0, 0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dif-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--brand);
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .dif-title {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .dif-desc {
+      font-size: 14px;
+      color: var(--gray-400);
+      line-height: 1.6;
+    }
+
+    /* ── NÚMEROS ── */
+    #numeros {
+      background: var(--surface);
+      padding: 80px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .numeros-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+
+    .numero-item {
+      padding: 40px;
+      border-right: 1px solid var(--border);
+      text-align: center;
+      transition: background 0.2s;
+    }
+
+    .numero-item:last-child {
+      border-right: none;
+    }
+
+    .numero-item:hover {
+      background: var(--surface-2);
+    }
+
+    .numero-val {
+      font-family: var(--font-display);
+      font-size: 56px;
+      font-weight: 900;
+      color: var(--brand);
+      line-height: 1;
+      display: block;
+    }
+
+    .numero-lbl {
+      font-size: 13px;
+      color: var(--gray-600);
+      margin-top: 8px;
+      display: block;
+      line-height: 1.4;
+    }
+
+    /* ── GALERIA ── */
+    #galeria {
+      background: var(--black);
+      padding: 100px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 12px;
+      margin-top: 48px;
+    }
+
+    .gal-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      transition: border-color 0.3s;
+    }
+
+    .gal-item:hover {
+      border-color: var(--border-2);
+    }
+
+    .gal-item.tall {
+      grid-row: span 2;
+      aspect-ratio: unset;
+    }
+
+    .gal-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--border-2);
+    }
+
+    .gal-placeholder svg {
+      width: 28px;
+      height: 28px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .gal-placeholder span {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .gal-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+      padding: 20px 16px 14px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gray-400);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .gal-item:hover .gal-label {
+      opacity: 1;
+    }
+
+    /* ── CTA FINAL ── */
+    #cta {
+      background: var(--black);
+      padding: 120px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .cta-h {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 6vw, 76px);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 0.95;
+      margin-bottom: 20px;
+    }
+
+    .cta-h .accent {
+      color: var(--brand);
+    }
+
+    .cta-h .stroke {
+      -webkit-text-stroke: 2px var(--white);
+      color: transparent;
+    }
+
+    .cta-sub {
+      font-size: 18px;
+      color: var(--gray-400);
+      margin-bottom: 44px;
+      line-height: 1.6;
+    }
+
+    .cta-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .cta-address {
+      margin-top: 40px;
+      font-size: 14px;
+      color: var(--gray-600);
+    }
+
+    /* ── RODAPÉ ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 48px 0 32px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--brand);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .footer-tagline {
+      font-size: 13px;
+      color: var(--gray-600);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 14px;
+      color: var(--gray-400);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      font-size: 13px;
+      color: var(--gray-600);
+      text-align: center;
+    }
+
+    /* ── ANIMAÇÕES ── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .anim {
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards;
+    }
+
+    .anim-d1 {
+      animation-delay: 0.1s;
+    }
+
+    .anim-d2 {
+      animation-delay: 0.25s;
+    }
+
+    .anim-d3 {
+      animation-delay: 0.4s;
+    }
+
+    /* Scroll-reveal */
+    [data-reveal] {
+      opacity: 0;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    [data-reveal="up"] {
+      transform: translateY(40px);
+    }
+
+    [data-reveal="left"] {
+      transform: translateX(-40px);
+    }
+
+    [data-reveal="right"] {
+      transform: translateX(40px);
+    }
+
+    [data-reveal="fade"] {
+      transform: none;
+    }
+
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    [data-reveal-delay="100"] {
+      transition-delay: 0.1s;
+    }
+
+    [data-reveal-delay="200"] {
+      transition-delay: 0.2s;
+    }
+
+    [data-reveal-delay="300"] {
+      transition-delay: 0.3s;
+    }
+
+    [data-reveal-delay="400"] {
+      transition-delay: 0.4s;
+    }
+
+    [data-reveal-delay="500"] {
+      transition-delay: 0.5s;
+    }
+
+    /* ── RESPONSIVIDADE ── */
+    @media (max-width: 1024px) {
+      .dino-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .dino-visual-panel {
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+
+      .bars-wrap {
+        height: 80px;
+      }
+
+      .processo-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .numeros-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .numero-item:nth-child(2) {
+        border-right: none;
+      }
+
+      .numero-item:nth-child(3) {
+        border-top: 1px solid var(--border);
+      }
+
+      .numero-item:nth-child(4) {
+        border-top: 1px solid var(--border);
+        border-right: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      nav {
+        top: 12px;
+        width: calc(100% - 24px);
+        height: 60px;
+        border-radius: 12px;
+      }
+
+      .nav-inner {
+        padding: 0 16px;
+      }
+
+      .nav-left {
+        display: none;
+      }
+
+      .nav-right li:not(:last-child) {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .mobile-menu {
+        top: 84px;
+      }
+
+      .filtro-inner {
+        padding: 0 20px;
+      }
+
+      #hero-srv {
+        min-height: 55vh;
+        padding-bottom: 60px;
+      }
+
+      .hero-content {
+        padding-top: 130px;
+      }
+
+      .dino-body {
+        padding: 36px 24px;
+      }
+
+      .srv-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .galeria-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .gal-item.tall {
+        grid-row: span 1;
+        aspect-ratio: 4/3;
+      }
+
+      .numeros-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cta-btns {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn-primary,
+      .btn-ghost {
+        width: 100%;
+        text-align: center;
+        max-width: 320px;
+      }
+
+      .footer-top {
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .footer-links {
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      #dino,
+      #servicos,
+      #processo,
+      #galeria,
+      #cta {
+        padding: 64px 0;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- NAV -->
-<nav id="mainNav">
-  <div class="nav-inner">
-    <ul class="nav-left">
-      <li><a href="index.html#sobre">Sobre</a></li>
-      <li><a href="servicos.html" class="active">Serviços</a></li>
-    </ul>
-    <a href="index.html" class="nav-logo">
-      <img src="pegasologo.png" alt="Pegaso Racing" class="nav-logo-img">
-    </a>
-    <ul class="nav-right">
-      <li><a href="index.html#escola">Escola</a></li>
-      <li><a href="index.html#depoimentos">Depoimentos</a></li>
-      <li><a href="https://wa.me/5511988858933" target="_blank" class="nav-cta">Orçamento →</a></li>
-    </ul>
-    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="index.html">Home</a>
-  <a href="index.html#sobre" onclick="toggleMenu()">Sobre</a>
-  <a href="servicos.html" onclick="toggleMenu()">Serviços</a>
-  <a href="index.html#escola" onclick="toggleMenu()">Escola</a>
-  <a href="index.html#depoimentos" onclick="toggleMenu()">Depoimentos</a>
-  <a href="https://wa.me/5511988858933" target="_blank" class="nav-cta">Orçamento →</a>
-</div>
-
-<!-- HERO -->
-<section id="hero-srv">
-  <div class="hero-bg-img"></div>
-  <div class="hero-overlay"></div>
-  <div class="hero-grad"></div>
-  <div class="hero-fade-top"></div>
-  <div class="hero-fade-bottom"></div>
-  <div class="container hero-content">
-    <div class="breadcrumb anim anim-d1">
-      <a href="index.html">Home</a>
-      <span>/</span>
-      <strong>Serviços</strong>
+  <!-- NAV -->
+  <nav id="mainNav">
+    <div class="nav-inner">
+      <ul class="nav-left">
+        <li><a href="index.html#sobre">Sobre</a></li>
+        <li><a href="servicos.html" class="active">Serviços</a></li>
+      </ul>
+      <a href="index.html" class="nav-logo">
+        <img src="pegasologo.png" alt="Pegaso Racing" class="nav-logo-img">
+      </a>
+      <ul class="nav-right">
+        <li><a href="index.html#escola">Escola</a></li>
+        <li><a href="index.html#depoimentos">Depoimentos</a></li>
+        <li><a href="https://wa.me/5511988858933" target="_blank" class="nav-cta">Orçamento →</a></li>
+      </ul>
+      <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-    <h1 class="hero-h1 anim anim-d2">
-      Cada cavalo<br>
-      <span class="accent">conta.</span><br>
-      <span class="stroke">Cada detalhe</span><br>
-      <span class="stroke">importa.</span>
-    </h1>
-    <p class="hero-sub anim anim-d3">
-      Da elétrica à preparação de competição — tudo sob o mesmo teto, com dinamômetro próprio em Susano, SP.
-    </p>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="index.html#sobre" onclick="toggleMenu()">Sobre</a>
+    <a href="servicos.html" onclick="toggleMenu()">Serviços</a>
+    <a href="index.html#escola" onclick="toggleMenu()">Escola</a>
+    <a href="index.html#depoimentos" onclick="toggleMenu()">Depoimentos</a>
+    <a href="https://wa.me/5511988858933" target="_blank" class="nav-cta">Orçamento →</a>
   </div>
-</section>
 
-<!-- FILTRO -->
-<div id="filtro">
-  <div class="filtro-inner">
-    <button class="filtro-btn active" onclick="filtrar(this, 'todos')">Todos os serviços</button>
-    <button class="filtro-btn" onclick="filtrar(this, 'motor')">Preparação de motores</button>
-    <button class="filtro-btn" onclick="filtrar(this, 'dino')">Dinamômetro</button>
-    <button class="filtro-btn" onclick="filtrar(this, 'eletrica')">Elétrica</button>
-    <button class="filtro-btn" onclick="filtrar(this, 'injecao')">Injeção eletrônica</button>
+  <!-- HERO -->
+  <section id="hero-srv">
+    <div class="hero-bg-img"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-grad"></div>
+    <div class="hero-fade-top"></div>
+    <div class="hero-fade-bottom"></div>
+    <div class="container hero-content">
+      <div class="breadcrumb anim anim-d1">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <strong>Serviços</strong>
+      </div>
+      <h1 class="hero-h1 anim anim-d2">
+        Cada cavalo<br>
+        <span class="accent">conta.</span><br>
+        <span class="stroke">Cada detalhe</span><br>
+        <span class="stroke">importa.</span>
+      </h1>
+      <p class="hero-sub anim anim-d3">
+        Da elétrica à preparação de competição — tudo sob o mesmo teto, com dinamômetro próprio em Susano, SP.
+      </p>
+    </div>
+  </section>
+
+  <!-- FILTRO -->
+  <div id="filtro">
+    <div class="filtro-inner">
+      <button class="filtro-btn active" onclick="filtrar(this, 'todos')">Todos os serviços</button>
+      <button class="filtro-btn" onclick="filtrar(this, 'motor')">Preparação de motores</button>
+      <button class="filtro-btn" onclick="filtrar(this, 'dino')">Dinamômetro</button>
+      <button class="filtro-btn" onclick="filtrar(this, 'eletrica')">Elétrica</button>
+      <button class="filtro-btn" onclick="filtrar(this, 'injecao')">Injeção eletrônica</button>
+    </div>
   </div>
-</div>
 
-<!-- DINAMÔMETRO DESTAQUE -->
-<section id="dino">
-  <div class="container">
-    <div class="dino-wrap" data-reveal="up">
-      <div class="dino-body">
-        <span class="dino-badge">Único na região</span>
-        <h2 class="dino-h">Dinamômetro<br>próprio.</h2>
-        <p class="dino-desc">
-          Números reais, diagnóstico preciso. Medimos a potência e o torque do seu motor antes e depois de cada preparação. Sem achismo — só dados no papel, com laudo técnico completo.
-        </p>
-        <div class="dino-checks">
-          <div class="dino-check">
-            <div class="dino-check-icon">
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+  <!-- DINAMÔMETRO DESTAQUE -->
+  <section id="dino">
+    <div class="container">
+      <div class="dino-wrap" data-reveal="up">
+        <div class="dino-body">
+          <span class="dino-badge">Único na região</span>
+          <h2 class="dino-h">Dinamômetro<br>próprio.</h2>
+          <p class="dino-desc">
+            Números reais, diagnóstico preciso. Medimos a potência e o torque do seu motor antes e depois de cada
+            preparação. Sem achismo — só dados no papel, com laudo técnico completo.
+          </p>
+          <div class="dino-checks">
+            <div class="dino-check">
+              <div class="dino-check-icon">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </div>
+              Curva de potência e torque completa
             </div>
-            Curva de potência e torque completa
+            <div class="dino-check">
+              <div class="dino-check-icon">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </div>
+              Medição antes e depois da preparação
+            </div>
+            <div class="dino-check">
+              <div class="dino-check-icon">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </div>
+              Laudo técnico impresso e digital
+            </div>
+            <div class="dino-check">
+              <div class="dino-check-icon">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </div>
+              Disponível para clientes externos
+            </div>
           </div>
-          <div class="dino-check">
-            <div class="dino-check-icon">
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <a href="https://wa.me/5511988858933" target="_blank" class="btn-primary">
+            Agendar no dinamômetro →
+          </a>
+        </div>
+        <div class="dino-visual-panel">
+          <div class="dino-chart-wrap">
+            <div class="dino-chart-label">Antes vs depois da preparação</div>
+            <div class="bars-wrap">
+              <div class="bar-item">
+                <div class="bar before" style="height:45%"></div>
+                <div class="bar-lbl">Antes</div>
+              </div>
+              <div class="bar-item">
+                <div class="bar" style="height:72%"></div>
+                <div class="bar-lbl">Depois</div>
+              </div>
+              <div class="bar-item" style="margin-left:12px">
+                <div class="bar before" style="height:52%"></div>
+                <div class="bar-lbl">Antes</div>
+              </div>
+              <div class="bar-item">
+                <div class="bar" style="height:80%"></div>
+                <div class="bar-lbl">Depois</div>
+              </div>
+              <div class="bar-item" style="margin-left:12px">
+                <div class="bar before" style="height:38%"></div>
+                <div class="bar-lbl">Antes</div>
+              </div>
+              <div class="bar-item">
+                <div class="bar" style="height:100%"></div>
+                <div class="bar-lbl">Depois</div>
+              </div>
             </div>
-            Medição antes e depois da preparação
           </div>
-          <div class="dino-check">
-            <div class="dino-check-icon">
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <div class="dino-metrics">
+            <div class="dino-metric">
+              <span class="dino-metric-num">+40cv</span>
+              <span class="dino-metric-lbl">Ganho médio por preparação</span>
+              <span class="dino-metric-delta">↑ resultado típico</span>
             </div>
-            Laudo técnico impresso e digital
-          </div>
-          <div class="dino-check">
-            <div class="dino-check-icon">
-              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <div class="dino-metric">
+              <span class="dino-metric-num">+500</span>
+              <span class="dino-metric-lbl">Medições realizadas</span>
+              <span class="dino-metric-delta">↑ desde 2014</span>
             </div>
-            Disponível para clientes externos
           </div>
         </div>
-        <a href="https://wa.me/5511988858933" target="_blank" class="btn-primary">
-          Agendar no dinamômetro →
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS GRID -->
+  <section id="servicos">
+    <div class="container">
+      <div class="sec-header" data-reveal="up">
+        <span class="overline">O que fazemos</span>
+        <h2 class="sec-h">Serviços completos<br>em um só lugar.</h2>
+        <p class="sec-sub">Cada serviço é executado pelos mesmos profissionais que ensinam na nossa escola. Técnica
+          real, resultado garantido.</p>
+      </div>
+      <div class="srv-grid">
+        <div class="srv-item" data-cat="motor" data-reveal="up" data-reveal-delay="100">
+          <div class="srv-num">01</div>
+          <div class="srv-icon">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14M15.54 8.46a5 5 0 010 7.07M8.46 8.46a5 5 0 000 7.07" />
+            </svg>
+          </div>
+          <div class="srv-title">Preparação de motores</div>
+          <p class="srv-desc">Do rebuild completo à preparação de alto desempenho para pista e rua. Trabalhamos com
+            motores de série e competição, com foco em performance e durabilidade. Cada preparação é validada no nosso
+            dinamômetro antes da entrega.</p>
+          <div class="srv-tags">
+            <span class="srv-tag">Rebuild completo</span>
+            <span class="srv-tag">Preparação de pista</span>
+            <span class="srv-tag">Motor aspirado</span>
+            <span class="srv-tag">Turbo</span>
+            <span class="srv-tag">Validação no dino</span>
+          </div>
+        </div>
+
+        <div class="srv-item" data-cat="eletrica" data-reveal="up" data-reveal-delay="200">
+          <div class="srv-num">02</div>
+          <div class="srv-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+          </div>
+          <div class="srv-title">Elétrica automotiva</div>
+          <p class="srv-desc">Diagnóstico completo do sistema elétrico, rastreamento de falhas intermitentes, reparo de
+            chicotes e instalação de equipamentos. Utilizamos scanners profissionais de última geração para identificar
+            qualquer falha com precisão.</p>
+          <div class="srv-tags">
+            <span class="srv-tag">Diagnóstico com scanner</span>
+            <span class="srv-tag">Chicotes elétricos</span>
+            <span class="srv-tag">Alternadores</span>
+            <span class="srv-tag">Partida</span>
+            <span class="srv-tag">Instalação de acessórios</span>
+          </div>
+        </div>
+
+        <div class="srv-item" data-cat="injecao" data-reveal="up" data-reveal-delay="300">
+          <div class="srv-num">03</div>
+          <div class="srv-icon">
+            <svg viewBox="0 0 24 24">
+              <rect x="4" y="4" width="16" height="16" rx="2" />
+              <rect x="9" y="9" width="6" height="6" />
+              <line x1="9" y1="1" x2="9" y2="4" />
+              <line x1="15" y1="1" x2="15" y2="4" />
+              <line x1="9" y1="20" x2="9" y2="23" />
+              <line x1="15" y1="20" x2="15" y2="23" />
+              <line x1="20" y1="9" x2="23" y2="9" />
+              <line x1="20" y1="14" x2="23" y2="14" />
+              <line x1="1" y1="9" x2="4" y2="9" />
+              <line x1="1" y1="14" x2="4" y2="14" />
+            </svg>
+          </div>
+          <div class="srv-title">Injeção eletrônica</div>
+          <p class="srv-desc">Mapeamento, calibração e reprogramação de centralinas (ECU). Reparamos e calibramos bicos
+            injetores, sensores e atuadores para garantir que o motor opere no seu ponto ideal. Atendemos veículos de
+            série e preparados.</p>
+          <div class="srv-tags">
+            <span class="srv-tag">Mapeamento de ECU</span>
+            <span class="srv-tag">Calibração de bicos</span>
+            <span class="srv-tag">Sensores</span>
+            <span class="srv-tag">Reprogramação</span>
+            <span class="srv-tag">Afinação fina</span>
+          </div>
+        </div>
+
+        <div class="srv-item" data-cat="motor" data-reveal="up" data-reveal-delay="400">
+          <div class="srv-num">04</div>
+          <div class="srv-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3-3a1 1 0 000-1.4l-1.6-1.6a1 1 0 00-1.4 0l-3 3z" />
+              <path d="M20 14l-9.2 9.2a3 3 0 01-4.2 0L4 20.8a3 3 0 010-4.2L13.2 7" />
+              <line x1="5" y1="5" x2="9" y2="9" />
+            </svg>
+          </div>
+          <div class="srv-title">Revisão & manutenção</div>
+          <p class="srv-desc">Revisão completa e manutenção preventiva para manter seu veículo em dia e evitar
+            surpresas. Verificamos fluidos, filtros, correia dentada, sistema de arrefecimento e todos os pontos
+            críticos do motor.</p>
+          <div class="srv-tags">
+            <span class="srv-tag">Revisão completa</span>
+            <span class="srv-tag">Correia dentada</span>
+            <span class="srv-tag">Arrefecimento</span>
+            <span class="srv-tag">Troca de fluidos</span>
+            <span class="srv-tag">Preventiva</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section id="processo">
+    <div class="container">
+      <div class="processo-grid">
+        <div class="processo-left" data-reveal="left">
+          <span class="overline">Como trabalhamos</span>
+          <h2 class="processo-h">Transparência<br>do início<br>ao fim.</h2>
+          <p class="processo-sub">Do diagnóstico à entrega, você acompanha cada etapa. Nada é feito sem sua aprovação e
+            tudo é documentado.</p>
+          <div class="steps">
+            <div class="step">
+              <div class="step-left">
+                <div class="step-num">1</div>
+                <div class="step-line"></div>
+              </div>
+              <div class="step-body">
+                <div class="step-title">Diagnóstico inicial</div>
+                <div class="step-desc">Avaliação completa do veículo e alinhamento das expectativas com o cliente antes
+                  de qualquer trabalho.</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-left">
+                <div class="step-num">2</div>
+                <div class="step-line"></div>
+              </div>
+              <div class="step-body">
+                <div class="step-title">Orçamento detalhado</div>
+                <div class="step-desc">Proposta clara com peças, mão de obra e prazo estimado. Nada é executado sem
+                  aprovação do cliente.</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-left">
+                <div class="step-num">3</div>
+                <div class="step-line"></div>
+              </div>
+              <div class="step-body">
+                <div class="step-title">Execução técnica</div>
+                <div class="step-desc">Nossa equipe executa com precisão, documentando cada etapa com fotos e relatórios
+                  do processo.</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-left">
+                <div class="step-num dim">4</div>
+                <div class="step-line"></div>
+              </div>
+              <div class="step-body">
+                <div class="step-title dim">Validação no dinamômetro</div>
+                <div class="step-desc">Resultado medido antes e depois. Você vê os números em tempo real no nosso
+                  dinamômetro.</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-left">
+                <div class="step-num dim">5</div>
+              </div>
+              <div class="step-body">
+                <div class="step-title dim">Entrega com laudo</div>
+                <div class="step-desc">Veículo entregue com relatório técnico completo da preparação e curva de potência
+                  impressa.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="processo-right">
+          <div class="diferencial-card" data-reveal="right" data-reveal-delay="100">
+            <div class="dif-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <div>
+              <div class="dif-title">Garantia no serviço</div>
+              <div class="dif-desc">Todos os serviços de preparação saem com garantia técnica documentada. Se não ficou
+                como acordado, a gente resolve.</div>
+            </div>
+          </div>
+          <div class="diferencial-card" data-reveal="right" data-reveal-delay="200">
+            <div class="dif-icon">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <div>
+              <div class="dif-title">Prazo cumprido</div>
+              <div class="dif-desc">Combinamos uma data e entregamos. Você recebe atualizações durante o processo sem
+                precisar ligar para perguntar.</div>
+            </div>
+          </div>
+          <div class="diferencial-card" data-reveal="right" data-reveal-delay="300">
+            <div class="dif-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+                <polyline points="10 9 9 9 8 9" />
+              </svg>
+            </div>
+            <div>
+              <div class="dif-title">Documentação completa</div>
+              <div class="dif-desc">Laudo técnico, curva do dinamômetro, lista de peças utilizadas. Tudo documentado
+                para o histórico do seu veículo.</div>
+            </div>
+          </div>
+          <div class="diferencial-card" data-reveal="right" data-reveal-delay="400">
+            <div class="dif-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+              </svg>
+            </div>
+            <div>
+              <div class="dif-title">Equipe especializada</div>
+              <div class="dif-desc">Os mesmos profissionais que ensinam na nossa escola executam os serviços. Técnica de
+                ponta, sem terceirização.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NÚMEROS -->
+  <section id="numeros">
+    <div class="container">
+      <div class="numeros-grid">
+        <div class="numero-item" data-reveal="up" data-reveal-delay="100">
+          <span class="numero-val">+500</span>
+          <span class="numero-lbl">Motores preparados desde 2014</span>
+        </div>
+        <div class="numero-item" data-reveal="up" data-reveal-delay="200">
+          <span class="numero-val">+40cv</span>
+          <span class="numero-lbl">Ganho médio por preparação</span>
+        </div>
+        <div class="numero-item" data-reveal="up" data-reveal-delay="300">
+          <span class="numero-val">100%</span>
+          <span class="numero-lbl">Resultados documentados no dino</span>
+        </div>
+        <div class="numero-item" data-reveal="up" data-reveal-delay="400">
+          <span class="numero-val">10+</span>
+          <span class="numero-lbl">Anos de experiência em performance</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section id="galeria">
+    <div class="container">
+      <span class="overline" data-reveal="fade">Nossos trabalhos</span>
+      <h2 class="sec-h" style="margin-bottom:8px" data-reveal="up" data-reveal-delay="100">Alguns dos motores<br>que
+        passaram por aqui.</h2>
+      <p class="sec-sub" data-reveal="up" data-reveal-delay="200">Adicione as fotos reais dos trabalhos da oficina
+        substituindo os placeholders abaixo.</p>
+      <div class="galeria-grid">
+        <div class="gal-item tall">
+          <div class="gal-placeholder">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            <span>Foto destaque</span>
+          </div>
+          <div class="gal-label">Preparação motor BMW 528i</div>
+        </div>
+        <div class="gal-item">
+          <div class="gal-placeholder">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            <span>Foto do serviço</span>
+          </div>
+          <div class="gal-label">Dinamômetro — resultados</div>
+        </div>
+        <div class="gal-item">
+          <div class="gal-placeholder">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            <span>Foto do serviço</span>
+          </div>
+          <div class="gal-label">Injeção eletrônica</div>
+        </div>
+        <div class="gal-item">
+          <div class="gal-placeholder">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            <span>Foto do serviço</span>
+          </div>
+          <div class="gal-label">Motor BMW 540i</div>
+        </div>
+        <div class="gal-item">
+          <div class="gal-placeholder">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            <span>Foto do serviço</span>
+          </div>
+          <div class="gal-label">Elétrica automotiva</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section id="cta">
+    <div class="container">
+      <span class="overline" data-reveal="fade">Bora conversar</span>
+      <h2 class="cta-h" data-reveal="up" data-reveal-delay="100">
+        Seu motor merece<br>
+        o <span class="accent">melhor</span><br>
+        <span class="stroke">tratamento.</span>
+      </h2>
+      <p class="cta-sub" data-reveal="up" data-reveal-delay="200">Solicite um orçamento sem compromisso. Atendimento
+        rápido via WhatsApp.</p>
+      <div class="cta-btns" data-reveal="up" data-reveal-delay="300">
+        <a href="https://wa.me/5511988858933" target="_blank" class="btn-primary"
+          style="font-size:17px;padding:18px 48px;">
+          Solicitar orçamento →
+        </a>
+        <a href="escola.html" class="btn-ghost" style="font-size:17px;padding:18px 48px;">
+          Conhecer a escola
         </a>
       </div>
-      <div class="dino-visual-panel">
-        <div class="dino-chart-wrap">
-          <div class="dino-chart-label">Antes vs depois da preparação</div>
-          <div class="bars-wrap">
-            <div class="bar-item">
-              <div class="bar before" style="height:45%"></div>
-              <div class="bar-lbl">Antes</div>
-            </div>
-            <div class="bar-item">
-              <div class="bar" style="height:72%"></div>
-              <div class="bar-lbl">Depois</div>
-            </div>
-            <div class="bar-item" style="margin-left:12px">
-              <div class="bar before" style="height:52%"></div>
-              <div class="bar-lbl">Antes</div>
-            </div>
-            <div class="bar-item">
-              <div class="bar" style="height:80%"></div>
-              <div class="bar-lbl">Depois</div>
-            </div>
-            <div class="bar-item" style="margin-left:12px">
-              <div class="bar before" style="height:38%"></div>
-              <div class="bar-lbl">Antes</div>
-            </div>
-            <div class="bar-item">
-              <div class="bar" style="height:100%"></div>
-              <div class="bar-lbl">Depois</div>
-            </div>
-          </div>
-        </div>
-        <div class="dino-metrics">
-          <div class="dino-metric">
-            <span class="dino-metric-num">+40cv</span>
-            <span class="dino-metric-lbl">Ganho médio por preparação</span>
-            <span class="dino-metric-delta">↑ resultado típico</span>
-          </div>
-          <div class="dino-metric">
-            <span class="dino-metric-num">+500</span>
-            <span class="dino-metric-lbl">Medições realizadas</span>
-            <span class="dino-metric-delta">↑ desde 2014</span>
-          </div>
-        </div>
-      </div>
+      <p class="cta-address">Rua General Francisco Glicerio, 2320A — Susano, SP</p>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- SERVIÇOS GRID -->
-<section id="servicos">
-  <div class="container">
-    <div class="sec-header" data-reveal="up">
-      <span class="overline">O que fazemos</span>
-      <h2 class="sec-h">Serviços completos<br>em um só lugar.</h2>
-      <p class="sec-sub">Cada serviço é executado pelos mesmos profissionais que ensinam na nossa escola. Técnica real, resultado garantido.</p>
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="index.html" class="footer-brand">Pegaso Racing</a>
+          <span class="footer-tagline">Oficina & Escola de Mecânica — Susano, SP</span>
+        </div>
+        <ul class="footer-links">
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="escola.html">Escola</a></li>
+          <li><a href="contato.html">Contato</a></li>
+          <li><a href="https://wa.me/5511988858933" target="_blank">WhatsApp</a></li>
+        </ul>
+      </div>
+      <p class="footer-bottom">© 2025 Pegaso Racing. Todos os direitos reservados.</p>
     </div>
-    <div class="srv-grid">
-      <div class="srv-item" data-cat="motor" data-reveal="up" data-reveal-delay="100">
-        <div class="srv-num">01</div>
-        <div class="srv-icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14M15.54 8.46a5 5 0 010 7.07M8.46 8.46a5 5 0 000 7.07"/></svg>
-        </div>
-        <div class="srv-title">Preparação de motores</div>
-        <p class="srv-desc">Do rebuild completo à preparação de alto desempenho para pista e rua. Trabalhamos com motores de série e competição, com foco em performance e durabilidade. Cada preparação é validada no nosso dinamômetro antes da entrega.</p>
-        <div class="srv-tags">
-          <span class="srv-tag">Rebuild completo</span>
-          <span class="srv-tag">Preparação de pista</span>
-          <span class="srv-tag">Motor aspirado</span>
-          <span class="srv-tag">Turbo</span>
-          <span class="srv-tag">Validação no dino</span>
-        </div>
-      </div>
+  </footer>
 
-      <div class="srv-item" data-cat="eletrica" data-reveal="up" data-reveal-delay="200">
-        <div class="srv-num">02</div>
-        <div class="srv-icon">
-          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        </div>
-        <div class="srv-title">Elétrica automotiva</div>
-        <p class="srv-desc">Diagnóstico completo do sistema elétrico, rastreamento de falhas intermitentes, reparo de chicotes e instalação de equipamentos. Utilizamos scanners profissionais de última geração para identificar qualquer falha com precisão.</p>
-        <div class="srv-tags">
-          <span class="srv-tag">Diagnóstico com scanner</span>
-          <span class="srv-tag">Chicotes elétricos</span>
-          <span class="srv-tag">Alternadores</span>
-          <span class="srv-tag">Partida</span>
-          <span class="srv-tag">Instalação de acessórios</span>
-        </div>
-      </div>
-
-      <div class="srv-item" data-cat="injecao" data-reveal="up" data-reveal-delay="300">
-        <div class="srv-num">03</div>
-        <div class="srv-icon">
-          <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
-        </div>
-        <div class="srv-title">Injeção eletrônica</div>
-        <p class="srv-desc">Mapeamento, calibração e reprogramação de centralinas (ECU). Reparamos e calibramos bicos injetores, sensores e atuadores para garantir que o motor opere no seu ponto ideal. Atendemos veículos de série e preparados.</p>
-        <div class="srv-tags">
-          <span class="srv-tag">Mapeamento de ECU</span>
-          <span class="srv-tag">Calibração de bicos</span>
-          <span class="srv-tag">Sensores</span>
-          <span class="srv-tag">Reprogramação</span>
-          <span class="srv-tag">Afinação fina</span>
-        </div>
-      </div>
-
-      <div class="srv-item" data-cat="motor" data-reveal="up" data-reveal-delay="400">
-        <div class="srv-num">04</div>
-        <div class="srv-icon">
-          <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3-3a1 1 0 000-1.4l-1.6-1.6a1 1 0 00-1.4 0l-3 3z"/><path d="M20 14l-9.2 9.2a3 3 0 01-4.2 0L4 20.8a3 3 0 010-4.2L13.2 7"/><line x1="5" y1="5" x2="9" y2="9"/></svg>
-        </div>
-        <div class="srv-title">Revisão & manutenção</div>
-        <p class="srv-desc">Revisão completa e manutenção preventiva para manter seu veículo em dia e evitar surpresas. Verificamos fluidos, filtros, correia dentada, sistema de arrefecimento e todos os pontos críticos do motor.</p>
-        <div class="srv-tags">
-          <span class="srv-tag">Revisão completa</span>
-          <span class="srv-tag">Correia dentada</span>
-          <span class="srv-tag">Arrefecimento</span>
-          <span class="srv-tag">Troca de fluidos</span>
-          <span class="srv-tag">Preventiva</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- PROCESSO -->
-<section id="processo">
-  <div class="container">
-    <div class="processo-grid">
-      <div class="processo-left" data-reveal="left">
-        <span class="overline">Como trabalhamos</span>
-        <h2 class="processo-h">Transparência<br>do início<br>ao fim.</h2>
-        <p class="processo-sub">Do diagnóstico à entrega, você acompanha cada etapa. Nada é feito sem sua aprovação e tudo é documentado.</p>
-        <div class="steps">
-          <div class="step">
-            <div class="step-left">
-              <div class="step-num">1</div>
-              <div class="step-line"></div>
-            </div>
-            <div class="step-body">
-              <div class="step-title">Diagnóstico inicial</div>
-              <div class="step-desc">Avaliação completa do veículo e alinhamento das expectativas com o cliente antes de qualquer trabalho.</div>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-left">
-              <div class="step-num">2</div>
-              <div class="step-line"></div>
-            </div>
-            <div class="step-body">
-              <div class="step-title">Orçamento detalhado</div>
-              <div class="step-desc">Proposta clara com peças, mão de obra e prazo estimado. Nada é executado sem aprovação do cliente.</div>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-left">
-              <div class="step-num">3</div>
-              <div class="step-line"></div>
-            </div>
-            <div class="step-body">
-              <div class="step-title">Execução técnica</div>
-              <div class="step-desc">Nossa equipe executa com precisão, documentando cada etapa com fotos e relatórios do processo.</div>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-left">
-              <div class="step-num dim">4</div>
-              <div class="step-line"></div>
-            </div>
-            <div class="step-body">
-              <div class="step-title dim">Validação no dinamômetro</div>
-              <div class="step-desc">Resultado medido antes e depois. Você vê os números em tempo real no nosso dinamômetro.</div>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-left">
-              <div class="step-num dim">5</div>
-            </div>
-            <div class="step-body">
-              <div class="step-title dim">Entrega com laudo</div>
-              <div class="step-desc">Veículo entregue com relatório técnico completo da preparação e curva de potência impressa.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="processo-right">
-        <div class="diferencial-card" data-reveal="right" data-reveal-delay="100">
-          <div class="dif-icon">
-            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <div>
-            <div class="dif-title">Garantia no serviço</div>
-            <div class="dif-desc">Todos os serviços de preparação saem com garantia técnica documentada. Se não ficou como acordado, a gente resolve.</div>
-          </div>
-        </div>
-        <div class="diferencial-card" data-reveal="right" data-reveal-delay="200">
-          <div class="dif-icon">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          </div>
-          <div>
-            <div class="dif-title">Prazo cumprido</div>
-            <div class="dif-desc">Combinamos uma data e entregamos. Você recebe atualizações durante o processo sem precisar ligar para perguntar.</div>
-          </div>
-        </div>
-        <div class="diferencial-card" data-reveal="right" data-reveal-delay="300">
-          <div class="dif-icon">
-            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-          </div>
-          <div>
-            <div class="dif-title">Documentação completa</div>
-            <div class="dif-desc">Laudo técnico, curva do dinamômetro, lista de peças utilizadas. Tudo documentado para o histórico do seu veículo.</div>
-          </div>
-        </div>
-        <div class="diferencial-card" data-reveal="right" data-reveal-delay="400">
-          <div class="dif-icon">
-            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-          </div>
-          <div>
-            <div class="dif-title">Equipe especializada</div>
-            <div class="dif-desc">Os mesmos profissionais que ensinam na nossa escola executam os serviços. Técnica de ponta, sem terceirização.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- NÚMEROS -->
-<section id="numeros">
-  <div class="container">
-    <div class="numeros-grid">
-      <div class="numero-item" data-reveal="up" data-reveal-delay="100">
-        <span class="numero-val">+500</span>
-        <span class="numero-lbl">Motores preparados desde 2014</span>
-      </div>
-      <div class="numero-item" data-reveal="up" data-reveal-delay="200">
-        <span class="numero-val">+40cv</span>
-        <span class="numero-lbl">Ganho médio por preparação</span>
-      </div>
-      <div class="numero-item" data-reveal="up" data-reveal-delay="300">
-        <span class="numero-val">100%</span>
-        <span class="numero-lbl">Resultados documentados no dino</span>
-      </div>
-      <div class="numero-item" data-reveal="up" data-reveal-delay="400">
-        <span class="numero-val">10+</span>
-        <span class="numero-lbl">Anos de experiência em performance</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- GALERIA -->
-<section id="galeria">
-  <div class="container">
-    <span class="overline" data-reveal="fade">Nossos trabalhos</span>
-    <h2 class="sec-h" style="margin-bottom:8px" data-reveal="up" data-reveal-delay="100">Alguns dos motores<br>que passaram por aqui.</h2>
-    <p class="sec-sub" data-reveal="up" data-reveal-delay="200">Adicione as fotos reais dos trabalhos da oficina substituindo os placeholders abaixo.</p>
-    <div class="galeria-grid">
-      <div class="gal-item tall">
-        <div class="gal-placeholder">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          <span>Foto destaque</span>
-        </div>
-        <div class="gal-label">Preparação motor BMW 528i</div>
-      </div>
-      <div class="gal-item">
-        <div class="gal-placeholder">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          <span>Foto do serviço</span>
-        </div>
-        <div class="gal-label">Dinamômetro — resultados</div>
-      </div>
-      <div class="gal-item">
-        <div class="gal-placeholder">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          <span>Foto do serviço</span>
-        </div>
-        <div class="gal-label">Injeção eletrônica</div>
-      </div>
-      <div class="gal-item">
-        <div class="gal-placeholder">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          <span>Foto do serviço</span>
-        </div>
-        <div class="gal-label">Motor BMW 540i</div>
-      </div>
-      <div class="gal-item">
-        <div class="gal-placeholder">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          <span>Foto do serviço</span>
-        </div>
-        <div class="gal-label">Elétrica automotiva</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA FINAL -->
-<section id="cta">
-  <div class="container">
-    <span class="overline" data-reveal="fade">Bora conversar</span>
-    <h2 class="cta-h" data-reveal="up" data-reveal-delay="100">
-      Seu motor merece<br>
-      o <span class="accent">melhor</span><br>
-      <span class="stroke">tratamento.</span>
-    </h2>
-    <p class="cta-sub" data-reveal="up" data-reveal-delay="200">Solicite um orçamento sem compromisso. Atendimento rápido via WhatsApp.</p>
-    <div class="cta-btns" data-reveal="up" data-reveal-delay="300">
-      <a href="https://wa.me/5511988858933" target="_blank" class="btn-primary" style="font-size:17px;padding:18px 48px;">
-        Solicitar orçamento →
-      </a>
-      <a href="escola.html" class="btn-ghost" style="font-size:17px;padding:18px 48px;">
-        Conhecer a escola
-      </a>
-    </div>
-    <p class="cta-address">Rua General Francisco Glicerio, 2320A — Susano, SP</p>
-  </div>
-</section>
-
-<!-- RODAPÉ -->
-<footer>
-  <div class="container">
-    <div class="footer-top">
-      <div>
-        <a href="index.html" class="footer-brand">Pegaso Racing</a>
-        <span class="footer-tagline">Oficina & Escola de Mecânica — Susano, SP</span>
-      </div>
-      <ul class="footer-links">
-        <li><a href="servicos.html">Serviços</a></li>
-        <li><a href="escola.html">Escola</a></li>
-        <li><a href="contato.html">Contato</a></li>
-        <li><a href="https://wa.me/5511988858933" target="_blank">WhatsApp</a></li>
-      </ul>
-    </div>
-    <p class="footer-bottom">© 2025 Pegaso Racing. Todos os direitos reservados.</p>
-  </div>
-</footer>
-
-<script>
-  function toggleMenu() {
-    document.getElementById('mobileMenu').classList.toggle('open');
-  }
-  document.querySelectorAll('.mobile-menu a').forEach(a => {
-    a.addEventListener('click', () => {
-      document.getElementById('mobileMenu').classList.remove('open');
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+    document.querySelectorAll('.mobile-menu a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.remove('open');
+      });
     });
-  });
 
-  const nav = document.getElementById('mainNav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 60);
-  });
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
 
-  function filtrar(btn, cat) {
-    document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('.srv-item').forEach(item => {
-      if (cat === 'todos' || item.dataset.cat === cat) {
-        item.style.opacity = '1';
-        item.style.pointerEvents = 'auto';
-      } else {
-        item.style.opacity = '0.25';
-        item.style.pointerEvents = 'none';
+    function filtrar(btn, cat) {
+      document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.srv-item').forEach(item => {
+        if (cat === 'todos' || item.dataset.cat === cat) {
+          item.style.opacity = '1';
+          item.style.pointerEvents = 'auto';
+        } else {
+          item.style.opacity = '0.25';
+          item.style.pointerEvents = 'none';
+        }
+      });
+      if (cat !== 'todos' && cat !== 'dino') {
+        document.getElementById('servicos').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
-    });
-    if (cat !== 'todos' && cat !== 'dino') {
-      document.getElementById('servicos').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (cat === 'dino') {
+        document.getElementById('dino').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
-    if (cat === 'dino') {
-      document.getElementById('dino').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
 
-  /* ── SCROLL REVEAL ── */
-  (function () {
-    const revealEls = document.querySelectorAll('[data-reveal]');
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const el = entry.target;
-            const delay = el.dataset.revealDelay;
-            if (delay) el.style.transitionDelay = delay + 'ms';
-            el.classList.add('is-visible');
-            observer.unobserve(el);
-          }
-        });
-      },
-      { threshold: 0.10 }
-    );
-    revealEls.forEach((el) => observer.observe(el));
-  })();
-</script>
+    /* ── SCROLL REVEAL ── */
+    (function () {
+      const revealEls = document.querySelectorAll('[data-reveal]');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const el = entry.target;
+              const delay = el.dataset.revealDelay;
+              if (delay) el.style.transitionDelay = delay + 'ms';
+              el.classList.add('is-visible');
+              observer.unobserve(el);
+            }
+          });
+        },
+        { threshold: 0.10 }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+    })();
+  </script>
 </body>
+
 </html>
